@@ -23,14 +23,14 @@ if (hero && networkCanvas) {
     function createNodes() {
         const area = width * height;
         const nodeCount = Math.max(24, Math.min(82, Math.round(area / 14500)));
-    
+
         nodes = Array.from({ length: nodeCount }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
             vx: (Math.random() - 0.5) * 0.22,
             vy: (Math.random() - 0.5) * 0.22,
             radius: Math.random() * 1.5 + 1.8,
-    
+
             // Random glow properties.
             glowStart: 0,
             glowDuration: 1200,
@@ -238,14 +238,14 @@ if (projectsSection && projectsCanvas) {
     function createProjectNodes() {
         const area = projectWidth * projectHeight;
         const count = Math.max(28, Math.min(105, Math.round(area / 12500)));
-    
+
         projectNodes = Array.from({ length: count }, () => ({
             x: Math.random() * projectWidth,
             y: Math.random() * projectHeight,
             vx: (Math.random() - 0.5) * 0.2,
             vy: (Math.random() - 0.5) * 0.2,
             radius: Math.random() * 1.5 + 1.8,
-    
+
             // Random glow properties.
             glowStart: 0,
             glowDuration: 1200,
@@ -309,21 +309,21 @@ if (projectsSection && projectsCanvas) {
     function getCardAnchor(card, node) {
         const cardBounds = card.getBoundingClientRect();
         const center = getCardCenter(card);
-    
+
         const dx = node.x - center.x;
         const dy = node.y - center.y;
-    
+
         const scale = Math.min(
             Math.abs(dx) > 0 ? (cardBounds.width * 0.42) / Math.abs(dx) : Infinity,
             Math.abs(dy) > 0 ? (cardBounds.height * 0.42) / Math.abs(dy) : Infinity
         );
-    
+
         return {
             x: center.x + dx * scale,
             y: center.y + dy * scale
         };
     }
-    
+
     function drawCardToNodeLinks(card, isActive) {
         if (!card || card.hidden) return;
 
@@ -344,13 +344,13 @@ if (projectsSection && projectsCanvas) {
             const outsideNodes = nearbyNodes.filter(({ node }) => {
                 const dx = Math.abs(node.x - center.x);
                 const dy = Math.abs(node.y - center.y);
-            
+
                 const outsideX = dx > cardBounds.width / 2 + 18;
                 const outsideY = dy > cardBounds.height / 2 + 18;
-            
+
                 return outsideX || outsideY;
             });
-            
+
             const connectedNodes = isActive
                 ? outsideNodes.slice(0, 8)
                 : outsideNodes.filter((entry) => entry.distance < 245).slice(0, 2);
@@ -545,7 +545,7 @@ if (projectsSection && projectsCanvas) {
     const projectsResizeObserver = new ResizeObserver(() => {
         resizeProjectsCanvas();
     });
-    
+
     projectsResizeObserver.observe(projectsSection);
     document.addEventListener("visibilitychange", () => {
         projectsPageVisible = !document.hidden;
@@ -752,7 +752,7 @@ if (projectFilterButtons.length && portfolioProjectCards.length && projectFilter
 
         let visibleProjects = 0;
 
-        portfolioProjectCards.forEach((card) => {
+        portfolioProjectCards.forEach((card, cardIndex) => {
             const shouldShow =
                 category === "all"
                 || card.dataset.projectCategory === category;
@@ -763,7 +763,7 @@ if (projectFilterButtons.length && portfolioProjectCards.length && projectFilter
 
                 card.style.setProperty(
                     "--filter-delay",
-                    `${portfolioProjectCards.indexOf(card) * 45}ms`
+                    `${cardIndex * 45}ms`
                 );
 
                 requestAnimationFrame(() => {
@@ -844,7 +844,6 @@ if (
 // Portfolio loader
 // ------------------------------------------------------------
 
-
 const portfolioLoader = document.querySelector("#portfolio-loader");
 
 if (portfolioLoader) {
@@ -891,7 +890,6 @@ if (portfolioLoader) {
     // Fallback in case the load event never fires.
     window.setTimeout(dismissPortfolioLoader, maximumDisplayTime);
 }
-
 
 // ------------------------------------------------------------
 // Custom Cursor
@@ -960,58 +958,58 @@ if (customCursorEnabled) {
     function animateCursor() {
         const dx = mouse.x - (particles[0]?.x ?? mouse.x);
         const dy = mouse.y - (particles[0]?.y ?? mouse.y);
-    
+
         // Calculate cursor movement speed.
         const cursorSpeed = Math.sqrt(dx * dx + dy * dy);
-    
+
         // Faster movement produces faster fading.
         const speedFade = Math.min(cursorSpeed / 25, 0.8);
-    
+
         particles.forEach((particle, index) => {
             const previous = index === 0
                 ? mouse
                 : particles[index - 1];
-    
+
             // Each particle follows the one ahead of it.
             const followSpeed = 0.38 - index * 0.025;
-    
+
             particle.x += (previous.x - particle.x) * followSpeed;
             particle.y += (previous.y - particle.y) * followSpeed;
-    
+
             // Measure distance from the cursor.
             const distanceX = mouse.x - particle.x;
             const distanceY = mouse.y - particle.y;
             const distance = Math.sqrt(
                 distanceX * distanceX + distanceY * distanceY
             );
-    
+
             // Fade particles based on speed and distance.
             const maxDistance = 200;
             const distanceFade = Math.max(
                 0,
                 1 - distance / maxDistance
             );
-    
+
             const targetOpacity =
                 mouse.active
                     ? (1 - index / particleCount)
                         * distanceFade
                         * (1 - speedFade)
                     : 0;
-    
+
             const fadeSpeed = targetOpacity < particle.opacity
                 ? 0.18
                 : 0.08;
-    
+
             particle.opacity +=
                 (targetOpacity - particle.opacity) * fadeSpeed;
-    
+
             particle.element.style.transform =
                 `translate3d(${particle.x}px, ${particle.y}px, 0) translate(-50%, -50%)`;
-    
+
             particle.element.style.opacity = particle.opacity;
         });
-    
+
         if (
             mouse.active ||
             particles.some(particle => particle.opacity > 0.01)
@@ -1030,33 +1028,33 @@ if (customCursorEnabled) {
 
     document.addEventListener("pointermove", (event) => {
         if (event.pointerType !== "mouse") return;
-    
+
         const now = event.timeStamp;
-    
+
         if (mouse.lastMoveTime) {
             const elapsed = Math.max(now - mouse.lastMoveTime, 1);
-    
+
             const distance = Math.hypot(
                 event.clientX - mouse.x,
                 event.clientY - mouse.y
             );
-    
+
             const instantSpeed = Math.min(distance / elapsed / 1.2, 1);
-    
+
             mouse.speed = Math.max(mouse.speed * 0.65, instantSpeed);
         }
-    
+
         mouse.lastMoveTime = now;
-    
+
         mouse.x = event.clientX;
         mouse.y = event.clientY;
         mouse.active = true;
-    
+
         cursorDot.style.transform =
             `translate3d(${mouse.x}px, ${mouse.y}px, 0) translate(-50%, -50%)`;
-    
+
         cursorDot.classList.add("is-visible");
-    
+
         startAnimation();
     });
 

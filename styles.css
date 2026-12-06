@@ -723,23 +723,23 @@ section {
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-    
+
         background: var(--surface);
         border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 0 0 8px 8px;
         box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
-    
+
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
         transform: translateY(-8px);
-    
+
         transition:
             opacity 200ms ease,
             transform 200ms ease,
             visibility 200ms;
     }
-    
+
     .navbar.menu-open .nav-links {
         opacity: 1;
         visibility: visible;
@@ -2745,18 +2745,6 @@ section {
     z-index: 1;
 }
 
-/* A restrained lift lets the network remain visible around the cards. */
-.projects .project-card {
-    position: relative;
-    transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
-}
-
-.projects .project-card:hover,
-.projects .project-card:focus-within {
-    border-color: rgba(101, 165, 243, 0.72);
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22), 0 0 0 1px rgba(57, 132, 214, 0.08);
-}
-
 @media (max-width: 600px) {
     .projects-network {
         opacity: 0.42;
@@ -2771,10 +2759,6 @@ section {
 
 
 /* ---------- Project-to-network interaction ---------- */
-.projects .project-card {
-    position: relative;
-    transition: transform 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
-}
 
 .projects .project-card::after {
     content: "";
