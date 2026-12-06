@@ -2097,6 +2097,106 @@ section {
 
 }
 
+.runner-card {
+    max-width: 850px;
+    margin: 0 0 48px;
+}
+
+#c-runner-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+#c-runner-form label {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#c-runner-form select,
+#c-runner-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    color: var(--text-primary);
+    background: var(--background);
+    border: 1px solid rgba(146, 153, 168, 0.35);
+    border-radius: 7px;
+    font: inherit;
+}
+
+#c-runner-form textarea {
+    min-height: 130px;
+    resize: vertical;
+    font-family: Consolas, "Courier New", monospace;
+    line-height: 1.55;
+}
+
+#c-runner-help {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.runner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.runner-actions button {
+    min-height: 42px;
+    padding: 9px 16px;
+    color: var(--text-primary);
+    background: #2A303C;
+    border: 1px solid rgba(146, 153, 168, 0.3);
+    border-radius: 7px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.runner-actions button[type="submit"] {
+    background: #2869AE;
+    border-color: #3984D6;
+}
+
+.runner-actions button:hover:not(:disabled) {
+    background: #344154;
+    border-color: var(--accent-hover);
+}
+
+.runner-actions button[type="submit"]:hover:not(:disabled) {
+    background: #347DC8;
+}
+
+.runner-actions button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#c-runner-status {
+    margin-top: 16px;
+    color: var(--accent-hover);
+    font-size: 0.9rem;
+}
+
+#c-runner-output {
+    min-height: 150px;
+    max-height: 360px;
+    margin-top: 10px;
+    padding: 16px;
+    overflow: auto;
+    color: #D6E2F2;
+    background: #111319;
+    border: 1px solid rgba(146, 153, 168, 0.2);
+    border-radius: 7px;
+    font: 0.88rem/1.6 Consolas, "Courier New", monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .program-overview-label {
 
     color: var(--accent-hover);
