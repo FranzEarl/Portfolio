@@ -91,7 +91,7 @@ analysis, export, and response-validation tests with
 ## C Programs
 
 The C source files are in `projects/c-programs/`, with a browsable listing at
-`projects/c-programs.html`. The collection currently includes 27 programs:
+`projects/c-programs.html`. The collection currently includes 35 programs:
 calculators and date tools, password utilities, a contact book, a to-do list,
 a quiz game, a Sudoku solver, text tools, and terminal games. The Caesar-shift
 password examples are learning exercises and are not secure encryption. The quiz
